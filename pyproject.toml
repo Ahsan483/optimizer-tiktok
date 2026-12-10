@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiktok-mp4-optimizer"
+version = "1.0.0"
+description = "Lossless MP4 container fast-start optimizer with a PySide6 desktop GUI"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["PySide6>=6.7,<7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9", "pyinstaller>=6.0,<7"]
+
+[project.scripts]
+tiktok-mp4-optimizer = "tiktok_mp4_optimizer.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
